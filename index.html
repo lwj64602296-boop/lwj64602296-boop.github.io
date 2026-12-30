@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101d2b" />
+  <meta name="description" content="현장 경험을 바탕으로 데이터를 확인하고, 기준을 만들고, 업무가 원활하게 이어지도록 돕는 경영지원 직무 포트폴리오입니다." />
+  <title>개인 포트폴리오 | 경영지원 · 경영기획</title>
+  <style>
+    :root {
+      --ink: #152536;
+      --muted: #617183;
+      --paper: #f5f7f8;
+      --white: #ffffff;
+      --navy: #101d2b;
+      --navy-2: #172a3c;
+      --line: #e3e9ed;
+      --mint: #8de0c2;
+      --mint-dark: #287e69;
+      --blue: #b8d7ef;
+      --shadow: 0 20px 60px rgba(16, 29, 43, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    main section[id] { scroll-margin-top: 70px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      letter-spacing: -0.025em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(245,247,248,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(221,229,234,.8);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: var(--navy); color: var(--mint); font-size: 12px; }
+    .nav-links { display: flex; gap: 27px; align-items: center; color: #5c6b79; font-size: 13px; font-weight: 650; }
+    .nav-links a:hover, .nav-links a.active { color: var(--mint-dark); }
+    .nav-links a.active { position: relative; font-weight: 850; }
+    .nav-links a.active:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; background: var(--mint-dark); border-radius: 2px; }
+    .nav-cta { padding: 9px 15px; border: 1px solid #cfd9df; border-radius: 999px; color: var(--ink); }
+    .hero { background: var(--navy); color: white; overflow: hidden; position: relative; }
+    .hero:before, .hero:after { content: ""; position: absolute; border: 1px solid rgba(141,224,194,.15); border-radius: 50%; pointer-events: none; }
+    .hero:before { width: 620px; height: 620px; right: -140px; top: -330px; }
+    .hero:after { width: 440px; height: 440px; right: -45px; top: -240px; }
+    .hero-inner { min-height: 540px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 74px 0 82px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--mint); font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 22px 0 22px; font-size: clamp(38px, 5.1vw, 64px); line-height: 1.17; letter-spacing: -.06em; font-weight: 800; }
+    h1 em { color: var(--mint); font-style: normal; }
+    .hero-copy { max-width: 620px; color: #c2ced7; font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 19px; border-radius: 999px; font-size: 13px; font-weight: 800; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: var(--navy); background: var(--mint); }
+    .btn-ghost { color: var(--navy); background: var(--mint); border: 1px solid var(--mint); box-shadow: 0 8px 22px rgba(141,224,194,.18); }
+    .hero-side { justify-self: end; width: min(100%, 350px); }
+    .profile-section { padding: 30px 0 52px; background: #eef2f3; border-bottom: 1px solid var(--line); }
+    .profile-card { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .profile-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .profile-heading .section-kicker { margin-bottom: 5px; }
+    .profile-name { margin: 0; font-size: 26px; letter-spacing: -.05em; }
+    .profile-target { color: var(--muted); font-size: 12px; font-weight: 700; text-align: right; }
+    .profile-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .profile-fact { min-width: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfc; }
+    .profile-fact dt { margin-bottom: 4px; color: #80909b; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .profile-fact dd { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+    .profile-fact a:hover { color: var(--mint-dark); text-decoration: underline; }
+    .orbit-card { position: relative; padding: 26px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.13); border-radius: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.15); backdrop-filter: blur(10px); }
+    .orbit-top { display: flex; justify-content: space-between; color: #91a5b5; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    .orbit-number { margin: 25px 0 2px; font-size: 54px; line-height: 1; font-weight: 800; letter-spacing: -.06em; }
+    .orbit-number span { color: var(--mint); }
+    .orbit-label { color: #b9c7d1; font-size: 13px; }
+    .orbit-line { height: 1px; background: rgba(255,255,255,.14); margin: 23px 0; }
+    .orbit-list { display: grid; gap: 15px; }
+    .orbit-item { display: flex; gap: 12px; align-items: center; font-size: 13px; color: #d8e0e6; }
+    .orbit-dot { width: 8px; height: 8px; flex: 0 0 8px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 0 5px rgba(141,224,194,.1); }
+    .section { padding: 94px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
+    .section-kicker { color: var(--mint-dark); font-size: 11px; font-weight: 850; letter-spacing: .16em; }
+    h2 { margin: 8px 0 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.25; letter-spacing: -.05em; }
+    .section-desc { max-width: 480px; color: var(--muted); font-size: 14px; }
+    .intro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
+    .intro-card { padding: 34px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .intro-card.dark { background: var(--navy-2); color: white; border-color: transparent; }
+    .intro-card h3 { margin: 0 0 17px; font-size: 20px; letter-spacing: -.04em; }
+    .intro-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .intro-card.dark p { color: #c3d0d9; }
+    .principles { display: grid; gap: 15px; margin-top: 25px; }
+    .principle { display: flex; gap: 13px; align-items: flex-start; }
+    .principle-no { color: var(--mint); font-size: 12px; font-weight: 850; padding-top: 3px; }
+    .principle strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .principle span { display: block; color: #afbfca; font-size: 12px; }
+    .value-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 20px; }
+    .competency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .value { padding: 25px; background: #edf2f3; border-radius: 18px; }
+    .value-icon { display: inline-grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; background: white; color: var(--mint-dark); font-size: 15px; font-weight: 900; }
+    .value h3 { margin: 18px 0 7px; font-size: 16px; }
+    .value p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .experience { background: #edf2f3; }
+    .timeline { position: relative; display: grid; gap: 17px; }
+    .timeline:before { content: ""; position: absolute; left: 152px; top: 18px; bottom: 18px; width: 1px; background: #cbd6db; }
+    .timeline-row { display: grid; grid-template-columns: 125px 1fr; gap: 55px; position: relative; }
+    .timeline-date { padding-top: 20px; color: #71818e; font-size: 12px; font-weight: 750; text-align: right; }
+    .timeline-number { display: block; margin-bottom: 5px; color: var(--mint-dark); font-size: 19px; font-weight: 900; letter-spacing: -.04em; }
+    .timeline-card { position: relative; padding: 25px 28px; background: white; border: 1px solid #e1e8eb; border-radius: 18px; }
+    .timeline-card:before { content: ""; position: absolute; left: -36px; top: 31px; width: 11px; height: 11px; border-radius: 50%; border: 3px solid #edf2f3; background: var(--mint-dark); box-shadow: 0 0 0 1px #9cb9b0; }
+    .timeline-meta { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; color: var(--mint-dark); font-size: 11px; font-weight: 850; letter-spacing: .04em; }
+    .tag { padding: 4px 9px; border-radius: 999px; background: #edf7f3; color: #387e6d; font-size: 10px; font-weight: 750; }
+    .timeline-card h3 { margin: 8px 0 8px; font-size: 18px; letter-spacing: -.035em; }
+    .timeline-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .result { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .result span { padding: 6px 10px; background: #f3f6f7; border-radius: 8px; color: #566a76; font-size: 11px; font-weight: 700; }
+    .process-flow { list-style: none; counter-reset: process; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 18px 0 12px; padding: 0; }
+    .process-flow li { counter-increment: process; position: relative; min-height: 52px; display: flex; align-items: center; padding: 10px 12px 10px 42px; border: 1px solid #e4ebee; border-radius: 11px; background: #f8fafb; color: #536775; font-size: 12px; font-weight: 700; line-height: 1.55; }
+    .process-flow li:before { content: counter(process, decimal-leading-zero); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mint-dark); font-size: 10px; font-weight: 900; }
+    .process-flow li:after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); z-index: 1; color: #9aabb5; font-size: 13px; }
+    .process-flow li:nth-child(2n):after, .process-flow li:last-child:after { display: none; }
+    .process-flow .process-outcome { grid-column: 1 / -1; background: #eaf6f1; border-color: #c8e5d9; color: #216b57; }
+    .supporting-note { margin-top: 10px !important; padding-left: 12px; border-left: 2px solid #b7d9cc; }
+    .project-index-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin: 0 0 24px; }
+    .project-index-item { display: flex; flex-direction: column; gap: 8px; min-height: 88px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #f0f4f5; color: #526675; font-size: 11px; font-weight: 700; line-height: 1.5; }
+    .project-index-item b { color: var(--mint-dark); font-size: 12px; }
+    .detail-heading { margin: 0 0 16px; font-size: 17px; letter-spacing: -.03em; }
+    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { min-height: 275px; padding: 30px; border-radius: 21px; background: white; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; color: var(--mint-dark); font-size: 11px; font-weight: 850; letter-spacing: .08em; }
+    .project-index { color: #9aabb5; font-size: 12px; }
+    .project h3 { margin: 20px 0 11px; font-size: 21px; line-height: 1.35; letter-spacing: -.04em; }
+    .project p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .project-bottom { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 23px; }
+    .project-bottom span { border: 1px solid #e0e8eb; color: #627583; padding: 5px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .education { background: var(--navy); color: white; }
+    .education .section-kicker { color: var(--mint); }
+    .education .section-desc { color: #aabac5; }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .edu-card { padding: 29px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.045); border-radius: 18px; }
+    .edu-card small { color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    .edu-card h3 { margin: 9px 0 6px; font-size: 19px; }
+    .edu-card p { margin: 0; color: #b7c5cf; font-size: 13px; }
+    .course-panel { margin-top: 20px; padding: 26px 29px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.045); border-radius: 18px; }
+    .course-heading small { color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    .course-heading h3 { margin: 7px 0 6px; font-size: 18px; }
+    .course-filter { display: inline-block; margin-left: 7px; padding: 3px 8px; border-radius: 999px; background: rgba(141,224,194,.12); color: var(--mint); font-size: 10px; vertical-align: middle; }
+    .course-note { margin: 0 0 13px; color: #aabac5; font-size: 11px; }
+    .course-table { width: 100%; border-collapse: collapse; color: #dce6eb; font-size: 12px; }
+    .course-table th { padding: 10px 12px; color: var(--mint); text-align: left; font-size: 10px; letter-spacing: .04em; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .course-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.09); }
+    .course-table tbody tr:last-child td { border-bottom: 0; }
+    .course-table td:nth-child(3), .course-table td:nth-child(4) { text-align: center; }
+    .course-table td:last-child { color: var(--mint); font-weight: 850; }
+    .cert-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .cert { padding: 11px 15px; border-radius: 11px; color: #e4edf1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); font-size: 12px; }
+    .cert b { color: var(--mint); margin-right: 7px; }
+    .closing { padding: 74px 0; text-align: center; }
+    .closing h2 { max-width: 720px; margin: 0 auto 14px; }
+    .closing p { color: var(--muted); font-size: 14px; margin: 0 auto 26px; max-width: 620px; }
+    .closing .btn { background: var(--navy); color: white; }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: #82919b; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+    .to-top { border: 0; background: transparent; color: #526675; cursor: pointer; font-size: 11px; font-weight: 800; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 34px, 650px); }
+      .nav { min-height: 62px; }
+      main section[id] { scroll-margin-top: 62px; }
+      .nav-links { gap: 13px; font-size: 11px; overflow-x: auto; white-space: nowrap; }
+      .hero-inner { grid-template-columns: 1fr; padding: 65px 0; gap: 35px; }
+      .hero-side { justify-self: start; width: min(100%, 420px); }
+      .profile-card { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+      .profile-heading { display: block; }
+      .profile-target { margin-top: 5px; text-align: left; }
+      .intro-grid, .edu-grid { grid-template-columns: 1fr; }
+      .section { padding: 70px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 13px; }
+      .timeline:before { left: 7px; }
+      .timeline-row { grid-template-columns: 1fr; gap: 8px; padding-left: 28px; }
+      .timeline-date { text-align: left; padding: 0; }
+      .timeline-card:before { left: -28px; top: 20px; }
+      .project-index-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .process-flow { grid-template-columns: 1fr; }
+      .process-flow li:after { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-links a:nth-child(1) { display: inline; }
+      .nav-cta { padding: 7px 11px; }
+      h1 { font-size: 39px; }
+      .hero-copy { font-size: 14px; }
+      .value-grid, .project-grid, .competency-grid { grid-template-columns: 1fr; }
+      .intro-card { padding: 26px; }
+      .profile-card { grid-template-columns: 1fr; }
+      .profile-facts { grid-template-columns: 1fr; }
+      .profile-name { font-size: 23px; }
+      .project { min-height: 250px; }
+      .project-index-list { grid-template-columns: 1fr; }
+      .course-panel { padding: 20px 15px; }
+      .course-table { font-size: 11px; }
+      .course-table th, .course-table td { padding: 9px 6px; }
+      .footer-inner { display: block; }
+      .closing-actions { flex-direction: column; align-items: stretch; }
+      .to-top { margin-top: 9px; padding: 0; }
+    }
+    @media print {
+      .topbar, .hero-actions, .to-top, .closing-actions { display: none !important; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .section { padding: 42px 0; break-inside: avoid; }
+      .timeline-row, .course-panel { break-inside: avoid; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#home" aria-label="처음으로"><span class="brand-mark">P.</span><span>PERSONAL PORTFOLIO</span></a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#experience">경험</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#education">학력·자격</a>
+        <a class="nav-cta" href="#contact">마무리</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="shell hero-inner">
+        <div>
+          <div class="eyebrow">OPERATIONS · DATA · SUPPORT</div>
+          <h1>현장을 이해하고,<br /><em>일의 기준</em>을 만드는 사람</h1>
+          <p class="hero-copy">맡은 일은 끝까지 책임지고 해결하는 태도를 중요하게 생각합니다. 현장에서 발생한 문제의 원인을 직접 좁혀 해결하고, 자료와 절차를 정리해 같은 문제가 반복되지 않도록 개선해 왔습니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">경험 살펴보기 <span aria-hidden="true">↘</span></a>
+            <button class="btn btn-ghost" type="button" onclick="window.print()">포트폴리오 인쇄 / PDF 저장 <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="orbit-card">
+            <div class="orbit-top"><span>WORKING PRINCIPLES</span><span>01 — 03</span></div>
+            <div class="orbit-number">4<span>.</span></div>
+            <div class="orbit-label">업무 역량을 이루는 네 가지 기준</div>
+            <div class="orbit-line"></div>
+            <div class="orbit-list">
+              <div class="orbit-item"><i class="orbit-dot"></i><span>맡은 문제를 끝까지 해결하기</span></div>
+              <div class="orbit-item"><i class="orbit-dot"></i><span>데이터를 비교하고 근거를 검증하기</span></div>
+              <div class="orbit-item"><i class="orbit-dot"></i><span>업무 기준과 매뉴얼을 정리하기</span></div>
+              <div class="orbit-item"><i class="orbit-dot"></i><span>예산과 외부 협력 일정을 조율하기</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section" aria-label="개인 프로필">
+      <div class="shell">
+        <div class="profile-card reveal">
+          <div class="profile-details">
+            <div class="profile-heading">
+              <div>
+                <div class="section-kicker">PERSONAL INFORMATION</div>
+                <h2 class="profile-name">이우진</h2>
+              </div>
+              <div class="profile-target">경영지원 · 경영기획 · 재무 · 일반사무</div>
+            </div>
+            <dl class="profile-facts">
+              <div class="profile-fact"><dt>NAME</dt><dd>이우진</dd></div>
+              <div class="profile-fact"><dt>BIRTH / AGE</dt><dd>1999.09.20 · 만 27세</dd></div>
+              <div class="profile-fact"><dt>EMAIL</dt><dd><a href="mailto:lwj2296@naver.com">lwj2296@naver.com</a></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">01 / ABOUT</div><h2>경험으로 증명한 네 가지 업무 역량</h2></div>
+          <p class="section-desc">생산 현장, 군 행정, 매장 운영, 동아리 활동을 경험하며 문제 해결, 데이터 활용, 업무 표준화, 대외 협력 역량을 쌓았습니다.</p>
+        </div>
+        <div class="intro-grid">
+          <article class="intro-card reveal">
+            <h3>저를 설명하는 한 문장</h3>
+            <p>저는 맡은 일을 끝까지 책임지고 해결하는 태도를 중요하게 생각합니다. 문제가 생기면 원인을 직접 확인하고, 필요한 자료를 비교하며, 다음 업무에서도 활용할 수 있도록 해결 과정을 정리합니다. 이러한 경험을 경영지원·재무·회계 업무의 안정적인 운영으로 연결하겠습니다.</p>
+            <div class="value-grid competency-grid">
+              <div class="value"><span class="value-icon">01</span><h3>끝까지 해결하는 자세와 정확성</h3><p>삼성전기 설비 오류에 직접 대응하고 누락 자료를 찾아 보완한 경험</p></div>
+              <div class="value"><span class="value-icon">02</span><h3>데이터 취합 및 활용</h3><p>재무종합설계에서 시장·물가 자료를 모으고 계산과 근거를 검증한 경험</p></div>
+              <div class="value"><span class="value-icon">03</span><h3>기준·매뉴얼 작성 및 정리</h3><p>타겟존 운영·플레이 및 오류 대응 매뉴얼을 만들어 안내 기준을 통일한 경험</p></div>
+              <div class="value"><span class="value-icon">04</span><h3>예산 집행 및 대외 커뮤니케이션</h3><p>동아리 회계·대외협력 담당으로 행사 예산과 외부 기관 협의를 진행한 경험</p></div>
+            </div>
+          </article>
+          <aside class="intro-card dark reveal">
+            <h3>맡은 일은 끝까지 책임지고 해결합니다.</h3>
+            <p>문제가 발생하면 원인을 확인하고, 필요한 조치를 실행한 뒤, 다음 담당자가 같은 상황에서 더 빠르게 대응할 수 있도록 정리합니다.</p>
+            <div class="principles">
+              <div class="principle"><div class="principle-no">01</div><div><strong>문제 해결</strong><span>원인을 좁혀 해결 방법을 찾고 끝까지 실행합니다.</span></div></div>
+              <div class="principle"><div class="principle-no">02</div><div><strong>근거 있는 판단</strong><span>자료를 비교하고 계산과 근거를 다시 확인합니다.</span></div></div>
+              <div class="principle"><div class="principle-no">03</div><div><strong>업무의 표준화</strong><span>기준과 매뉴얼을 정리해 업무 편차를 줄입니다.</span></div></div>
+              <div class="principle"><div class="principle-no">04</div><div><strong>커뮤니케이션</strong><span>동아리 회계·대외협력 경험을 바탕으로 구성원과 외부 기관의 의견을 조율합니다.</span></div></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">02 / EXPERIENCE</div><h2>다양한 환경에서 쌓은 실행 경험</h2></div>
+          <p class="section-desc">각 경험에서 맡았던 역할과 문제를 해결한 과정을 중심으로 정리했습니다.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-row reveal">
+            <div class="timeline-date"><span class="timeline-number">01</span>생산 현장 경험</div>
+            <article class="timeline-card">
+              <div class="timeline-meta">삼성전기 <span class="tag">제조 현장</span></div>
+              <h3>FCB 패키지기판 도금 부문 · 레이저 검사</h3>
+              <ol class="process-flow">
+                <li>신규 설비 오류 확인</li>
+                <li>업체 및 설비 담당자의 초기 대응만으로 원인 파악에 한계</li>
+                <li>조건별·작업 위치별 결과를 직접 확인</li>
+                <li>점검 결과를 비교해 오류 원인 확인</li>
+                <li>오류 대처 방안 작성</li>
+                <li>조치 내용 기록 후 교대조와 공유</li>
+                <li class="process-outcome">유사 오류 대응력 향상 및 설비 가동률 약 30% 이상 향상에 기여</li>
+              </ol>
+              <p class="supporting-note">제품관리 엑셀에서 누락 정보를 과거 기록과 대조해 보완·재처리했습니다. 이후 파일 구조와 확인 방식을 정리해 누락을 빠르게 찾고 재발을 방지할 수 있도록 개선했습니다.</p>
+              <div class="result"><span>설비 가동률 약 30% 이상 향상 기여</span><span>오류 대응 방안 문서화</span><span>제품정보 누락 재발 방지</span></div>
+            </article>
+          </div>
+          <div class="timeline-row reveal">
+            <div class="timeline-date"><span class="timeline-number">02</span>학업·근무 병행</div>
+            <article class="timeline-card">
+              <div class="timeline-meta">학점은행제 경영전공 · 삼성전기 <span class="tag">시간 관리 · 자기관리</span></div>
+              <h3>교대근무와 경영전공 학업을 함께 이어간 경험</h3>
+              <ol class="process-flow">
+                <li>교대근무와 경영전공 학업 병행 시작</li>
+                <li>불규칙한 근무 일정으로 학습 시간 확보 필요</li>
+                <li>근무 일정에 맞춰 학습 시간 분배</li>
+                <li>과제와 학업 일정 관리</li>
+                <li>계획에 따라 학업 지속 및 마무리</li>
+                <li class="process-outcome">교대근무를 수행하며 경영전공 졸업, GPA 4.03 / 4.5 달성</li>
+              </ol>
+              <div class="result"><span>교대근무와 학업 병행</span><span>경영전공 졸업</span><span>GPA 4.03 / 4.5</span></div>
+            </article>
+          </div>
+          <div class="timeline-row reveal">
+            <div class="timeline-date"><span class="timeline-number">03</span>매장 운영 경험</div>
+            <article class="timeline-card">
+              <div class="timeline-meta">타겟존 실내사격장 <span class="tag">운영 관리</span></div>
+              <h3>직원별 안내 차이를 줄이기 위한 운영 기준 정리</h3>
+              <ol class="process-flow">
+                <li>매장 운영 중 안내·대응 차이 확인</li>
+                <li>직원마다 달라 고객 응대에 편차 발생</li>
+                <li>이용 규칙과 진행 순서 정리</li>
+                <li>운영·플레이 및 상황별 오류 대응 매뉴얼 작성</li>
+                <li>직원들이 같은 기준으로 안내·대응</li>
+                <li class="process-outcome">고객 안내의 일관성과 운영 효율 향상, 고객 만족과 재방문 유도에 기여</li>
+              </ol>
+              <div class="result"><span>운영·플레이 매뉴얼 작성</span><span>오류 대응 기준 정립</span><span>고객 응대 일관성 개선</span></div>
+            </article>
+          </div>
+          <div class="timeline-row reveal">
+            <div class="timeline-date"><span class="timeline-number">04</span>동아리 운영·행사</div>
+            <article class="timeline-card">
+              <div class="timeline-meta">자기계발 동아리 <span class="tag">회계 · 대외협력</span></div>
+              <h3>약 200명 규모 동아리의 예산 및 행사 운영</h3>
+              <ol class="process-flow">
+                <li>약 200명 규모 동아리의 회계·대외협력 담당</li>
+                <li>MT 장소 선정 과정에서 구성원 간 의견 차이 발생</li>
+                <li>후보지별 비용·이동 시간·시설·주변 관광 요소 조사</li>
+                <li>엑셀 비교 자료를 바탕으로 의견 조율</li>
+                <li>예산 집행과 외부 협의를 거쳐 행사 진행</li>
+                <li class="process-outcome">MT 행사를 성공적으로 마무리, 체계적인 운영으로 재등록률 약 90% 달성</li>
+              </ol>
+              <div class="result"><span>재등록률 약 90%</span><span>예산 집행 및 외부 협의</span><span>MT 행사 성공적 완료</span></div>
+            </article>
+          </div>
+          <div class="timeline-row reveal">
+            <div class="timeline-date"><span class="timeline-number">05</span>기업탐방 기획</div>
+            <article class="timeline-card">
+              <div class="timeline-meta">자기계발 동아리 · 교수님 협업 <span class="tag">기업 커뮤니케이션</span></div>
+              <h3>교수님께 제안해 기업탐방 프로그램 기획·진행</h3>
+              <ol class="process-flow">
+                <li>교수님께 기업탐방 프로그램 제안</li>
+                <li>교수님과 협의해 방문 행사 기획</li>
+                <li>태양유전·서경방송·두산에너빌리티 탐방 준비</li>
+                <li>기업과 학교 간 일정 조율</li>
+                <li>각 행사에 약 40명 참여, 탐방 진행</li>
+                <li class="process-outcome">세 차례의 기업탐방을 성공적으로 마무리</li>
+              </ol>
+              <div class="result"><span>기업탐방 3개사 진행</span><span>행사별 약 40명 참여</span><span>교수님·기업 간 일정 조율</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">03 / PROJECTS</div><h2>분석하고, 비교하고, 판단한 경험</h2></div>
+          <p class="section-desc">결과만 나열하기보다 어떤 정보를 확인하고 어떤 기준으로 결론을 내렸는지에 초점을 맞췄습니다.</p>
+        </div>
+        <div class="project-index-list reveal" aria-label="프로젝트 경험 목록">
+          <div class="project-index-item"><b>01</b><span>생애 재무설계 및 자산배분 프로젝트</span></div>
+          <div class="project-index-item"><b>02</b><span>매장 운영·오류 대응 매뉴얼 제작</span></div>
+          <div class="project-index-item"><b>03</b><span>교수님과 기획한 기업탐방 프로그램</span></div>
+          <div class="project-index-item"><b>04</b><span>제품관리 데이터 누락 점검 및 개선</span></div>
+          <div class="project-index-item"><b>05</b><span>비교 기준을 활용한 동아리 행사 기획</span></div>
+        </div>
+        <h3 class="detail-heading reveal">주요 경험 상세</h3>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-top"><span>FINANCIAL PLANNING</span><span class="project-index">PROJECT 01</span></div>
+            <h3>생애 재무설계 및<br />자산배분 프로젝트</h3>
+            <p>3인 팀으로 투자자의 위험 성향과 결혼, 주택 마련, 은퇴 후 자금 등 생애 재무 목표를 분석했습니다. AI를 활용해 나스닥·S&amp;P 500 및 예상 인플레이션 자료를 수집·정리하고, 주식·채권 자산배분안의 계산과 근거를 직접 검증했습니다. 이를 바탕으로 투자자의 생애 단계별 목표를 반영한 종합 재무설계를 완성했습니다.</p>
+            <div class="project-bottom"><span>재무 분석</span><span>자산배분</span><span>자료 검증</span><span>팀 프로젝트</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>PROCESS IMPROVEMENT</span><span class="project-index">PROJECT 02</span></div>
+            <h3>매장 운영·오류 대응<br />매뉴얼 제작</h3>
+            <p>매장 운영 중 직원마다 안내 방식과 오류 대응이 달라지는 문제를 발견했습니다. 기본 운영 절차와 예외 상황별 대응 방법을 문서화해 업무 기준을 통일하고, 새로 업무를 맡는 사람도 내용을 빠르게 파악할 수 있도록 했습니다.</p>
+            <div class="project-bottom"><span>업무 표준화</span><span>매뉴얼 작성</span><span>고객 응대</span><span>운영 개선</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>COMPANY VISIT</span><span class="project-index">PROJECT 03</span></div>
+            <h3>교수님과 기획한<br />기업탐방 프로그램</h3>
+            <p>교수님께 기업탐방을 제안하고 협의해 태양유전, 서경방송, 두산에너빌리티 방문 행사를 진행했습니다. 각 행사에 약 40명이 참여했으며, 기업과 학교 간 일정을 조율해 세 차례의 탐방을 성공적으로 마무리했습니다.</p>
+            <div class="project-bottom"><span>대외협력</span><span>일정 조율</span><span>행사 운영</span><span>기업 커뮤니케이션</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>DATA CHECK</span><span class="project-index">PROJECT 04</span></div>
+            <h3>제품관리 데이터 누락<br />점검 및 개선</h3>
+            <p>제품 관리 엑셀 파일에서 일부 항목이 빠진 것을 발견하고, 현재 자료와 이전 기록을 비교해 누락 구간을 확인했습니다. 확인한 내용을 바탕으로 필요한 항목을 다시 처리해 데이터의 정확성을 높였습니다.</p>
+            <div class="project-bottom"><span>엑셀 활용</span><span>데이터 대조</span><span>누락 검증</span><span>정확성</span></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span>EVENT PLANNING</span><span class="project-index">PROJECT 05</span></div>
+            <h3>비교 기준을 활용한<br />동아리 행사 기획</h3>
+            <p>여러 장소를 단순 선호로 결정하지 않도록 비용, 이동 거리와 시간, 시설, 주변 관광 요소를 엑셀로 정리했습니다. 구성원들이 각 후보의 장단점을 한눈에 비교하고 합리적으로 선택할 수 있도록 지원했습니다.</p>
+            <div class="project-bottom"><span>비교 분석</span><span>예산 고려</span><span>행사 운영</span><span>의사결정 지원</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education" id="education">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">04 / EDUCATION & CREDENTIALS</div><h2>전공 기반과 보유 자격</h2></div>
+          <p class="section-desc">경영학 전공 지식을 바탕으로 조직·재무·데이터 관련 역량을 꾸준히 넓혀 왔습니다.</p>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <small>EDUCATION</small>
+            <h3>경상국립대학교 경영학과</h3>
+            <p>경영학 전공 · GPA 3.5 / 4.5</p>
+          </article>
+          <article class="edu-card reveal">
+            <small>EDUCATION</small>
+            <h3>학점은행제 경영전공</h3>
+            <p>경영전공 졸업 · GPA 4.03 / 4.5</p>
+          </article>
+        </div>
+        <div class="course-panel reveal">
+          <div class="course-heading"><small>MAJOR COURSEWORK</small><h3>주요 전공 과목</h3></div>
+          <div class="course-table-wrap">
+            <table class="course-table">
+              <thead><tr><th>이수 학기</th><th>과목명</th><th>학점</th><th>성적</th></tr></thead>
+              <tbody>
+                <tr><td>2024년 1학기</td><td>경영분석</td><td>3</td><td>A+</td></tr>
+                <tr><td>2024년 1학기</td><td>고용관계론</td><td>3</td><td>B+</td></tr>
+                <tr><td>2024년 1학기</td><td>유통경영론</td><td>3</td><td>B+</td></tr>
+                <tr><td>2024년 1학기</td><td>마케팅조사론</td><td>3</td><td>A0</td></tr>
+                <tr><td>2024년 2학기</td><td>재무종합설계1</td><td>3</td><td>A0</td></tr>
+                <tr><td>2024년 2학기</td><td>금융실무</td><td>3</td><td>A0</td></tr>
+                <tr><td>2024년 2학기</td><td>조직행동론</td><td>3</td><td>B+</td></tr>
+                <tr><td>2025년 1학기</td><td>조직개발과혁신</td><td>3</td><td>A+</td></tr>
+                <tr><td>2025년 1학기</td><td>글로벌마케팅</td><td>3</td><td>B+</td></tr>
+                <tr><td>2025년 1학기</td><td>정보기술과경영혁신</td><td>3</td><td>B+</td></tr>
+                <tr><td>2025년 1학기</td><td>경영통계학</td><td>3</td><td>B+</td></tr>
+                <tr><td>2025년 2학기</td><td>회계원리2</td><td>3</td><td>A0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="cert-list reveal" aria-label="보유 자격 및 어학">
+          <div class="cert"><b>자격</b> ADsP</div>
+          <div class="cert"><b>경영</b> 매경TEST 우수</div>
+          <div class="cert"><b>어학</b> TOEIC Speaking IH</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="shell reveal">
+        <div class="section-kicker">THANK YOU</div>
+        <h2>맡은 일은 끝까지 책임지고<br />조직의 업무가 원활히 이어지도록 돕겠습니다.</h2>
+        <p>현장에서 문제를 해결한 실행력과 데이터 분석, 업무 표준화, 대외협력 경험을 바탕으로 경영지원·경영기획·재무·회계 및 일반사무 분야에 기여하겠습니다.</p>
+        <div class="closing-actions">
+          <button class="btn btn-save" type="button" onclick="window.print()">PDF 저장하기 <span aria-hidden="true">↗</span></button>
+          <a class="btn btn-contact" href="mailto:lwj2296@naver.com">이메일 보내기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>PERSONAL PORTFOLIO · MANAGEMENT SUPPORT</span>
+      <button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">맨 위로 ↑</button>
+    </div>
+  </footer>
+  <script>
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const trackedSections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const topbar = document.querySelector('.topbar');
+    function updateNav() {
+      const line = topbar.offsetHeight + 40;
+      let current = null;
+      trackedSections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) current = sec; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = trackedSections[trackedSections.length - 1];
+      navLinks.forEach(link => {
+        const active = !!current && link.getAttribute('href') === `#${current.id}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav);
+    window.addEventListener('load', updateNav);
+    updateNav();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
